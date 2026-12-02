@@ -36,7 +36,7 @@ export function Navbar() {
           href="#inicio"
           className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg"
         >
-          <Logo size="md" variant="onLight" showText />
+          <Logo size="md" variant="onLight" showText priority />
         </a>
 
         {/* Centro: Enlaces en mayúsculas con espaciado amplio */}

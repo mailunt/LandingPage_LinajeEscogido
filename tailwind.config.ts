@@ -10,8 +10,8 @@ const config: Config = {
     extend: {
       colors: {
         ivory: {
-          DEFAULT: "#F8F5EE",
-          warm: "#F5F0E6",
+          DEFAULT: "#F5F0E6",
+          warm: "#F8F5EE",
           deep: "#EBE3D3",
         },
         navy: {

@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 border-b border-stone-line"
+      className="scroll-mt-24 relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 border-b border-stone-line"
     >
       {/* Sutil luz ambiental cálida */}
       <div
@@ -100,7 +100,7 @@ export function Hero() {
                   <MapPin className="w-4 h-4 text-gold shrink-0" />
                   <span>
                     <strong className="font-semibold text-navy">Ubicación:</strong>{" "}
-                    El Molino, Tezonco, Iztapalapa, CDMX.
+                    Pino MZ40 LT8, El Molino, Tezonco, Iztapalapa, 09960, CDMX.
                   </span>
                 </div>
                 <a

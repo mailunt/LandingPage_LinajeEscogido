@@ -7,10 +7,14 @@
   --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F8F5EE;
+    background-color: #F5F0E6;
     color: #111344;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -18,7 +22,7 @@
   }
 
   body {
-    background-color: #F8F5EE;
+    background-color: #F5F0E6;
     color: #111344;
     overflow-x: hidden;
   }

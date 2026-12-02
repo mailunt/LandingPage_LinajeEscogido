@@ -1,6 +1,6 @@
 # Iglesia Cristiana Linaje Escogido — Sitio Oficial
 
-Propuesta editorial, cálida y responsiva desarrollada con **Next.js (App Router)**, **React**, **TypeScript** y **Tailwind CSS** para **Iglesia Cristiana Linaje Escogido** (*El Molino, Tezonco, Iztapalapa, CDMX*).
+Propuesta editorial, cálida y responsiva desarrollada con **Next.js (App Router)**, **React**, **TypeScript** y **Tailwind CSS** para **Iglesia Cristiana Linaje Escogido** (*Pino MZ40 LT8, El Molino, Tezonco, Iztapalapa, 09960, CDMX.*).
 
 ## Paleta e Identidad Visual
 - **Fondo principal (Marfil / Crema cálido):** `#F8F5EE` / `#F5F0E6`

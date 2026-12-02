@@ -76,7 +76,7 @@ export function Courses() {
   return (
     <section
       id="cursos"
-      className="py-20 sm:py-28 bg-ivory border-b border-stone-line"
+      className="scroll-mt-24 py-20 sm:py-28 bg-ivory border-b border-stone-line"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Encabezado Editorial */}

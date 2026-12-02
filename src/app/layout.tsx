@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Iglesia Cristiana Linaje Escogido | El Molino, Tezonco, Iztapalapa",
   description:
-    "Elegidos para servir, llamados para impactar. Comunidad cristiana abierta en El Molino, Tezonco, Iztapalapa, CDMX para conocer a Dios, crecer en la fe y encontrar familia.",
+    "Elegidos para servir, llamados para impactar. Comunidad cristiana abierta en Pino MZ40 LT8, El Molino, Tezonco, Iztapalapa, 09960, CDMX.",
   keywords: [
     "Iglesia Cristiana Linaje Escogido",
     "Tezonco",

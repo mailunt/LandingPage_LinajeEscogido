@@ -65,9 +65,12 @@ export function ContactFooter() {
   };
 
   return (
-    <footer id="contacto" className="bg-navy text-ivory">
+    <footer className="bg-navy text-ivory">
       {/* Bloque Superior: Formulario de Contacto + Comunidad Digital */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-20 pb-16 sm:pt-24 sm:pb-20">
+      <section
+        id="contacto"
+        className="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-20 pb-16 sm:pt-24 sm:pb-20"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Columna Izquierda: Comunidad Digital y Redes Oficiales (5 columnas) */}
           <div className="lg:col-span-5">
@@ -322,7 +325,7 @@ export function ContactFooter() {
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Línea divisoria dorada sutil */}
       <div className="gold-hairline h-[1px] w-full" />
@@ -355,7 +358,7 @@ export function ContactFooter() {
 
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mt-8 pt-6 border-t border-ivory/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ivory/60">
           <p>
-            © {new Date().getFullYear()} Iglesia Cristiana Linaje Escogido · El Molino, Tezonco, Iztapalapa, CDMX.
+            © {new Date().getFullYear()} Iglesia Cristiana Linaje Escogido · Pino MZ40 LT8, El Molino, Tezonco, Iztapalapa, 09960, CDMX.
           </p>
           <p className="font-serif italic text-gold-soft">
             “Elegidos para servir, llamados para impactar.” — 1 Pedro 2:9

@@ -99,7 +99,7 @@ export function CuriositiesReflections() {
   return (
     <section
       id="datos-curiosos"
-      className="py-20 sm:py-28 bg-ivory-warm/65 border-b border-stone-line"
+      className="scroll-mt-24 py-20 sm:py-28 bg-ivory-warm/65 border-b border-stone-line"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Encabezado Principal */}
