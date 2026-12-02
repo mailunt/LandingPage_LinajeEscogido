@@ -18,7 +18,5 @@ npm run dev
 
 Abre `http://localhost:3000` en tu navegador.
 
-## Personalización Rápida para Líderes
-1. **Quiénes Somos & Nuestra Historia:** Edita directamente `src/components/AboutHistory.tsx` (los campos están en blanco con `[Espacio reservado para redacción institucional]` listos para colocar el texto oficial).
-2. **Fotografía Principal del Hero:** Coloca la foto de la congregación en `public/hero-comunidad.jpg` y actualiza el marco en arco dentro de `src/components/Hero.tsx`.
-3. **Despliegue en Vercel:** Conecta esta carpeta directamente en Vercel (`Framework Preset: Next.js`) sin configuración adicional.
+## Pendientes por realizar
+1. Recabar información necesaria para quitar los placeholders y poner la informacion real
