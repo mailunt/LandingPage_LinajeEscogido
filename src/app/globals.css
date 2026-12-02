@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8F5EE;
+    color: #111344;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F8F5EE;
+    color: #111344;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #C9A24B;
+    color: #0F123B;
+  }
+}
+
+@layer utilities {
+  .editorial-grid-bg {
+    background-image: radial-gradient(rgba(17, 19, 68, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .gold-hairline {
+    background: linear-gradient(
+      90deg,
+      rgba(201, 162, 75, 0) 0%,
+      rgba(201, 162, 75, 0.65) 50%,
+      rgba(201, 162, 75, 0) 100%
+    );
+  }
+}
