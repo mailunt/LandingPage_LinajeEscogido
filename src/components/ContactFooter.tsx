@@ -115,7 +115,7 @@ export function ContactFooter() {
 
               {/* Facebook */}
               <a
-                href="https://www.facebook.com"
+                href="https://www.facebook.com/share/1EBiUpByez/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center justify-between rounded-xl border border-ivory/15 bg-navy-deep/70 p-4 transition-all duration-300 hover:border-gold hover:bg-navy-soft/50"
