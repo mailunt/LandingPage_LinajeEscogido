@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import { Clock, MapPin, ArrowRight, Sparkles, Camera } from "lucide-react";
+import { handleSmoothScroll } from "@/lib/smoothScroll";
 
 const SCHEDULES = [
   { day: "Domingos", time: "11:00 AM", note: "Reunión General" },
@@ -53,6 +56,7 @@ export function Hero() {
             <div className="flex flex-wrap items-center gap-4 mb-11">
               <a
                 href="#visita"
+                onClick={(e) => handleSmoothScroll(e, "visita")}
                 className="inline-flex items-center gap-2.5 rounded-full bg-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory transition-all duration-300 hover:bg-navy-deep hover:shadow-editorial"
               >
                 <span>Te esperamos este domingo</span>
@@ -60,6 +64,7 @@ export function Hero() {
               </a>
               <a
                 href="#cursos"
+                onClick={(e) => handleSmoothScroll(e, "cursos")}
                 className="inline-flex items-center gap-2 rounded-full border border-navy/25 bg-white/70 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:border-gold hover:bg-white"
               >
                 <span>Ver cursos y formación</span>
@@ -105,6 +110,7 @@ export function Hero() {
                 </div>
                 <a
                   href="#visita"
+                  onClick={(e) => handleSmoothScroll(e, "visita")}
                   className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy underline decoration-gold underline-offset-4 hover:text-gold-muted transition-colors"
                 >
                   Ver mapa e indicaciones

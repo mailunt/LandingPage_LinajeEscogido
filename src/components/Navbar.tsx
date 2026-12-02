@@ -3,13 +3,14 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
+import { handleSmoothScroll } from "@/lib/smoothScroll";
 
 const NAV_LINKS = [
-  { label: "INICIO", href: "#inicio" },
-  { label: "QUIÉNES SOMOS", href: "#quienes-somos" },
-  { label: "CURSOS", href: "#cursos" },
-  { label: "DATOS CURIOSOS", href: "#datos-curiosos" },
-  { label: "CONTACTO", href: "#contacto" },
+  { label: "INICIO", href: "#inicio", targetId: "inicio" },
+  { label: "QUIÉNES SOMOS", href: "#quienes-somos", targetId: "quienes-somos" },
+  { label: "CURSOS", href: "#cursos", targetId: "cursos" },
+  { label: "DATOS CURIOSOS", href: "#datos-curiosos", targetId: "datos-curiosos" },
+  { label: "CONTACTO", href: "#contacto", targetId: "contacto" },
 ];
 
 export function Navbar() {
@@ -34,6 +35,10 @@ export function Navbar() {
         {/* Izquierda: Logo circular + texto institucional */}
         <a
           href="#inicio"
+          onClick={(e) => {
+            handleSmoothScroll(e, "inicio");
+            setMobileMenuOpen(false);
+          }}
           className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg"
         >
           <Logo size="md" variant="onLight" showText priority />
@@ -48,6 +53,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
+              onClick={(e) => handleSmoothScroll(e, item.targetId)}
               className="relative text-[11px] font-semibold uppercase tracking-[0.22em] text-navy/80 hover:text-navy transition-colors duration-200 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:w-0 after:bg-gold hover:after:w-full after:transition-all after:duration-300"
             >
               {item.label}
@@ -59,6 +65,7 @@ export function Navbar() {
         <div className="hidden sm:flex items-center gap-3">
           <a
             href="#visita"
+            onClick={(e) => handleSmoothScroll(e, "visita")}
             className="inline-flex items-center gap-2 rounded-full border border-navy/80 bg-transparent px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:bg-navy hover:text-ivory hover:border-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <span>PLANIFICA TU VISITA</span>
@@ -86,7 +93,10 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  handleSmoothScroll(e, item.targetId);
+                  setMobileMenuOpen(false);
+                }}
                 className="py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-navy/85 hover:text-gold-muted transition-colors"
               >
                 {item.label}
@@ -96,7 +106,10 @@ export function Navbar() {
           <div className="mt-5 pt-2">
             <a
               href="#visita"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => {
+                handleSmoothScroll(e, "visita");
+                setMobileMenuOpen(false);
+              }}
               className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-navy bg-navy px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-ivory hover:bg-navy-deep transition-colors"
             >
               <span>PLANIFICA TU VISITA</span>
