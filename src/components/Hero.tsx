@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { Clock, MapPin, ArrowRight, Sparkles, Camera } from "lucide-react";
+import { Clock, MapPin, ArrowRight } from "lucide-react";
 import { handleSmoothScroll } from "@/lib/smoothScroll";
+import { HeroParticleEmblem } from "./HeroParticleEmblem";
 
 const SCHEDULES = [
   { day: "Domingos", time: "11:00 AM", note: "Reunión General" },
@@ -16,10 +17,10 @@ export function Hero() {
       id="inicio"
       className="scroll-mt-24 relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 border-b border-stone-line"
     >
-      {/* Sutil luz ambiental cálida */}
+      {/* Sutil luz ambiental cálida con respiración lenta */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 w-[34rem] h-[34rem] rounded-full bg-gold/10 blur-3xl"
+        className="pointer-events-none absolute -top-32 right-0 w-[34rem] h-[34rem] rounded-full bg-gold/10 blur-3xl animate-ambient-drift"
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -27,7 +28,10 @@ export function Hero() {
           {/* Columna Izquierda (Asimétrica: 7 columnas) */}
           <div className="lg:col-span-7 flex flex-col items-start">
             {/* Micro-etiqueta superior */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-gold/45 bg-ivory-warm/90 px-4 py-1.5 mb-7">
+            <div
+              style={{ animationDelay: "40ms" }}
+              className="animate-editorial-in inline-flex items-center gap-2.5 rounded-full border border-gold/45 bg-ivory-warm/90 px-4 py-1.5 mb-7"
+            >
               <span className="w-1.5 h-1.5 rounded-full bg-gold" />
               <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-navy/85">
                 IGLESIA CRISTIANA · LINAJE ESCOGIDO — 1 PEDRO 2:9
@@ -35,14 +39,20 @@ export function Hero() {
             </div>
 
             {/* Título gigante en tipografía Serif */}
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.15rem] leading-[1.06] font-semibold tracking-tight text-navy mb-6">
+            <h1
+              style={{ animationDelay: "120ms" }}
+              className="animate-editorial-in font-serif text-4xl sm:text-6xl lg:text-[4.15rem] leading-[1.06] font-semibold tracking-tight text-navy mb-6"
+            >
               Elegidos para{" "}
               <span className="italic font-normal text-gold-muted">servir</span>,{" "}
               llamados para impactar.
             </h1>
 
             {/* Párrafo introductorio cálido */}
-            <p className="text-base sm:text-lg leading-relaxed text-navy/80 max-w-2xl mb-9 font-normal">
+            <p
+              style={{ animationDelay: "200ms" }}
+              className="animate-editorial-in text-base sm:text-lg leading-relaxed text-navy/80 max-w-2xl mb-9 font-normal"
+            >
               Somos una comunidad de puertas abiertas en{" "}
               <strong className="font-semibold text-navy">
                 Tezonco, Iztapalapa
@@ -53,26 +63,32 @@ export function Hero() {
             </p>
 
             {/* Botones de acción editorial */}
-            <div className="flex flex-wrap items-center gap-4 mb-11">
+            <div
+              style={{ animationDelay: "280ms" }}
+              className="animate-editorial-in flex flex-wrap items-center gap-4 mb-11"
+            >
               <a
                 href="#visita"
                 onClick={(e) => handleSmoothScroll(e, "visita")}
-                className="inline-flex items-center gap-2.5 rounded-full bg-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory transition-all duration-300 hover:bg-navy-deep hover:shadow-editorial"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory transition-all duration-300 hover:bg-navy-deep hover:shadow-editorial active:scale-[0.98]"
               >
                 <span>Te esperamos este domingo</span>
-                <ArrowRight className="w-4 h-4 text-gold" />
+                <ArrowRight className="w-4 h-4 text-gold transition-transform duration-300 group-hover:translate-x-0.5" />
               </a>
               <a
                 href="#cursos"
                 onClick={(e) => handleSmoothScroll(e, "cursos")}
-                className="inline-flex items-center gap-2 rounded-full border border-navy/25 bg-white/70 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:border-gold hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full border border-navy/25 bg-white/70 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:border-gold hover:bg-white active:scale-[0.98]"
               >
                 <span>Ver cursos y formación</span>
               </a>
             </div>
 
             {/* Bloque de Horarios Destacados + Ubicación Breve */}
-            <div className="w-full rounded-2xl border border-stone-line bg-white/90 p-5 sm:p-6 shadow-card">
+            <div
+              style={{ animationDelay: "360ms" }}
+              className="animate-editorial-in w-full rounded-2xl border border-stone-line bg-white/90 p-5 sm:p-6 shadow-card transition-shadow duration-300 hover:shadow-editorial"
+            >
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-stone-line/80">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-navy">
                   <Clock className="w-4 h-4 text-gold" />
@@ -119,67 +135,20 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Columna Derecha (Asimétrica: 5 columnas) — Arco Arquitectónico */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-md">
+          {/* Columna Derecha (Asimétrica: 5 columnas) — Arco Arquitectónico con Escultura de Partículas 3D */}
+          <div
+            style={{ animationDelay: "220ms" }}
+            className="animate-editorial-in lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="group relative w-full max-w-md">
               {/* Marco exterior con desfase editorial */}
               <div
                 aria-hidden="true"
-                className="absolute -inset-3 rounded-t-full rounded-b-3xl border border-gold/35 pointer-events-none"
+                className="absolute -inset-3 rounded-t-full rounded-b-3xl border border-gold/40 pointer-events-none transition-transform duration-700 ease-out group-hover:scale-[1.015]"
               />
 
-              {/* Contenedor Principal en Forma de Arco Arquitectónico */}
-              <div className="relative aspect-[4/5] w-full rounded-t-full rounded-b-2xl border border-stone-line bg-gradient-to-b from-ivory-warm via-ivory-deep/65 to-navy/5 overflow-hidden shadow-editorial flex flex-col items-center justify-between p-8 text-center">
-                {/* Líneas geométricas contemplativas de fondo */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 400 500"
-                  fill="none"
-                  className="absolute inset-0 w-full h-full opacity-35 pointer-events-none"
-                >
-                  <path
-                    d="M40 480V210C40 121.634 111.634 50 200 50C288.366 50 360 121.634 360 210V480"
-                    stroke="#C9A24B"
-                    strokeWidth="1"
-                  />
-                  <circle cx="200" cy="185" r="56" stroke="#111344" strokeWidth="0.75" strokeDasharray="3 4" />
-                  <line x1="200" y1="65" x2="200" y2="440" stroke="#C9A24B" strokeWidth="0.6" strokeOpacity="0.6" />
-                </svg>
-
-                {/* Detalle superior dentro del arco */}
-                <div className="relative z-10 pt-8 flex flex-col items-center">
-                  <Sparkles className="w-5 h-5 text-gold mb-2" />
-                  <span className="text-[10px] uppercase tracking-[0.26em] text-navy/60 font-semibold">
-                    Vida en Comunidad
-                  </span>
-                </div>
-
-                {/* Centro del Placeholder Elegante para Fotografía Principal */}
-                <div className="relative z-10 my-auto flex flex-col items-center max-w-xs px-4 py-6 rounded-2xl bg-ivory/85 backdrop-blur-sm border border-stone-line/90 shadow-sm">
-                  <div className="w-12 h-12 rounded-full border border-gold/50 bg-white flex items-center justify-center mb-3.5 text-navy">
-                    <Camera className="w-5 h-5 text-gold-muted" />
-                  </div>
-                  <p className="font-serif text-xl font-semibold text-navy mb-1.5">
-                    Fotografía Principal de la Comunidad
-                  </p>
-                  <p className="text-xs leading-relaxed text-stone-muted">
-                    Espacio curado para retrato cálido de bienvenida, alabanza o reunión familiar en Tezonco.
-                  </p>
-                  <span className="mt-3 inline-block text-[10px] font-mono uppercase tracking-widest text-gold-muted bg-ivory-warm px-2.5 py-1 rounded border border-gold/25">
-                    /public/hero-comunidad.jpg
-                  </span>
-                </div>
-
-                {/* Cita Bíblica al pie del arco */}
-                <div className="relative z-10 w-full pt-4 border-t border-navy/10">
-                  <p className="font-serif italic text-sm sm:text-base text-navy/85">
-                    “Mas vosotros sois linaje escogido, real sacerdocio, nación santa...”
-                  </p>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-muted mt-1">
-                    1 Pedro 2:9
-                  </p>
-                </div>
-              </div>
+              {/* Escultura interactiva de partículas halftone muestreada de /logo.png */}
+              <HeroParticleEmblem />
             </div>
           </div>
         </div>

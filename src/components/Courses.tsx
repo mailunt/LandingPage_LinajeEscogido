@@ -2,6 +2,8 @@
 
 import React from "react";
 import { Compass, HeartHandshake, Sparkles, ArrowUpRight } from "lucide-react";
+import { handleSmoothScroll } from "@/lib/smoothScroll";
+import { Reveal } from "./Reveal";
 
 interface CourseItem {
   id: string;
@@ -63,7 +65,11 @@ const COURSES: CourseItem[] = [
 ];
 
 export function Courses() {
-  const handleCourseSelect = (courseTitle: string) => {
+  const handleCourseSelect = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    courseTitle: string
+  ) => {
+    handleSmoothScroll(e, "contacto");
     if (typeof window !== "undefined") {
       window.dispatchEvent(
         new CustomEvent("selectCourseInquiry", {
@@ -80,7 +86,7 @@ export function Courses() {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Encabezado Editorial */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16">
           <div className="max-w-2xl">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-muted mb-3">
               02 · Comunidad y Crecimiento
@@ -92,17 +98,15 @@ export function Courses() {
           <p className="text-sm sm:text-base text-stone-muted max-w-md leading-relaxed">
             Creemos en una fe que se aprende en comunidad, se arraiga con paciencia y florece en el servicio cotidiano.
           </p>
-        </div>
+        </Reveal>
 
         {/* Grid de Tarjetas Minimalistas */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {COURSES.map((course) => {
+          {COURSES.map((course, idx) => {
             const Icon = course.icon;
             return (
-              <article
-                key={course.id}
-                className="group flex flex-col justify-between rounded-2xl border border-stone-line bg-white p-7 sm:p-8 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-editorial"
-              >
+              <Reveal key={course.id} delay={idx * 110} className="h-full">
+                <article className="h-full group flex flex-col justify-between rounded-2xl border border-stone-line bg-white p-7 sm:p-8 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-editorial">
                 <div>
                   {/* Cabecera de tarjeta */}
                   <div className="flex items-center justify-between mb-6">
@@ -146,13 +150,14 @@ export function Courses() {
                 {/* CTA de Inscripción / Solicitud */}
                 <a
                   href="#contacto"
-                  onClick={() => handleCourseSelect(course.title)}
-                  className="w-full inline-flex items-center justify-between rounded-xl border border-navy/20 bg-ivory/70 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-navy transition-all duration-300 group-hover:bg-navy group-hover:text-ivory group-hover:border-navy"
+                  onClick={(e) => handleCourseSelect(e, course.title)}
+                  className="w-full inline-flex items-center justify-between rounded-xl border border-navy/20 bg-ivory/70 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-navy transition-all duration-300 group-hover:bg-navy group-hover:text-ivory group-hover:border-navy active:scale-[0.98]"
                 >
                   <span>Solicitar información / Inscribirme</span>
                   <ArrowUpRight className="w-4 h-4 text-gold shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </article>
+              </Reveal>
             );
           })}
         </div>
