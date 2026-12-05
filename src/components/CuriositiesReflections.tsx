@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronDown, Instagram, Quote, Sprout, ArrowUpRight } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 interface CuriosityItem {
   id: string;
@@ -103,7 +104,7 @@ export function CuriositiesReflections() {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Encabezado Principal */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16">
           <div className="max-w-2xl">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-muted mb-3">
               03 · Cultura Bíblica y Contemplación
@@ -117,18 +118,18 @@ export function CuriositiesReflections() {
             href="https://www.instagram.com/iclinaje_escogido/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 self-start lg:self-auto rounded-full border border-navy/25 bg-white px-5 py-2.5 text-xs font-semibold tracking-wider text-navy transition-all duration-300 hover:border-gold hover:shadow-sm"
+            className="inline-flex items-center gap-2.5 self-start lg:self-auto rounded-full border border-navy/25 bg-white px-5 py-2.5 text-xs font-semibold tracking-wider text-navy transition-all duration-300 hover:border-gold hover:shadow-sm active:scale-[0.98]"
           >
             <Instagram className="w-4 h-4 text-gold-muted" />
             <span>Síguenos en @iclinaje_escogido</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-navy/60" />
           </a>
-        </div>
+        </Reveal>
 
         {/* Layout Dividido: Acordeón de Datos Curiosos (Izquierda) + Reflexiones de la Semana (Derecha) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Columna 1: Acordeón Elegante de Datos Curiosos (5 columnas) */}
-          <div className="lg:col-span-5">
+          <Reveal delay={80} className="lg:col-span-5">
             <div className="flex items-center gap-2.5 mb-5">
               <Sprout className="w-4 h-4 text-gold-muted" />
               <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-navy">
@@ -152,7 +153,8 @@ export function CuriositiesReflections() {
                       type="button"
                       onClick={() => toggleItem(item.id)}
                       aria-expanded={isOpen}
-                      className="w-full text-left px-6 py-5 flex items-start justify-between gap-4 focus:outline-none"
+                      aria-controls={`curiosity-panel-${item.id}`}
+                      className="w-full text-left px-6 py-5 flex items-start justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-2xl"
                     >
                       <div>
                         <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-muted mb-1">
@@ -173,21 +175,29 @@ export function CuriositiesReflections() {
                       </span>
                     </button>
 
-                    {isOpen && (
-                      <div className="px-6 pb-6 pt-1 border-t border-stone-line/60">
-                        <p className="text-sm text-navy/80 leading-relaxed mt-3">
-                          {item.answer}
-                        </p>
-                        <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-muted">
-                          Referencia · {item.scripture}
-                        </p>
+                    <div
+                      id={`curiosity-panel-${item.id}`}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-6 pb-6 pt-1 border-t border-stone-line/60">
+                          <p className="text-sm text-navy/80 leading-relaxed mt-3">
+                            {item.answer}
+                          </p>
+                          <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-muted">
+                            Referencia · {item.scripture}
+                          </p>
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
           {/* Columna 2: Galería Editorial "Reflexiones de la Semana" (7 columnas) */}
           <div className="lg:col-span-7">
@@ -207,14 +217,14 @@ export function CuriositiesReflections() {
               {REFLECTIONS.map((card, idx) => {
                 const isFeaturedDark = idx === 1;
                 return (
-                  <article
-                    key={card.id}
-                    className={`group relative rounded-2xl border p-7 flex flex-col justify-between min-h-[260px] transition-all duration-300 hover:-translate-y-1 ${
-                      isFeaturedDark
-                        ? "bg-navy text-ivory border-navy shadow-editorial"
-                        : "bg-white text-navy border-stone-line shadow-card hover:border-gold"
-                    }`}
-                  >
+                  <Reveal key={card.id} delay={120 + idx * 90} className="h-full">
+                    <article
+                      className={`h-full group relative rounded-2xl border p-7 flex flex-col justify-between min-h-[260px] transition-all duration-300 hover:-translate-y-1 ${
+                        isFeaturedDark
+                          ? "bg-navy text-ivory border-navy shadow-editorial"
+                          : "bg-white text-navy border-stone-line shadow-card hover:border-gold hover:shadow-editorial"
+                      }`}
+                    >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-5">
                         <span
@@ -259,6 +269,7 @@ export function CuriositiesReflections() {
                       </span>
                     </div>
                   </article>
+                  </Reveal>
                 );
               })}
             </div>

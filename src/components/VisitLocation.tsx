@@ -1,5 +1,9 @@
+"use client";
+
 import React from "react";
 import { MapPin, Clock, Navigation, Smile, Train, Users } from "lucide-react";
+import { handleSmoothScroll } from "@/lib/smoothScroll";
+import { Reveal } from "./Reveal";
 
 const VISIT_SCHEDULES = [
   {
@@ -24,7 +28,7 @@ const FIRST_TIME_TIPS = [
     icon: Smile,
     title: "Ven tal como eres",
     detail:
-      "No existe código de vestimenta. Queremos que te sigas sintiendo en casa, con total libertad y paz desde el primer saludo.",
+      "No existe código de vestimenta. Queremos que te sientas en casa, con total libertad y paz desde el primer saludo.",
   },
   {
     icon: Users,
@@ -51,7 +55,7 @@ export function VisitLocation() {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Encabezado */}
-        <div className="max-w-2xl mb-14 sm:mb-16">
+        <Reveal className="max-w-2xl mb-14 sm:mb-16">
           <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-muted mb-3">
             04 · Casa Abierta
           </span>
@@ -61,12 +65,13 @@ export function VisitLocation() {
           <p className="mt-4 text-sm sm:text-base text-stone-muted leading-relaxed">
             Dar el primer paso hacia una nueva comunidad es sencillo. Aquí encontrarás todo lo necesario para visitarnos con confianza.
           </p>
-        </div>
+        </Reveal>
 
         {/* Diseño Dividido */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Izquierda: Tarjeta con Dirección, Horarios e Indicaciones Amigables */}
-          <div className="lg:col-span-6 rounded-2xl border border-stone-line bg-white p-7 sm:p-10 shadow-card flex flex-col justify-between">
+          <Reveal delay={80} className="lg:col-span-6 flex">
+          <div className="w-full rounded-2xl border border-stone-line bg-white p-7 sm:p-10 shadow-card flex flex-col justify-between transition-shadow duration-300 hover:shadow-editorial">
             <div>
               {/* Dirección Principal */}
               <div className="flex items-start gap-4 pb-6 mb-6 border-b border-stone-line/80">
@@ -144,15 +149,18 @@ export function VisitLocation() {
               </span>
               <a
                 href="#contacto"
+                onClick={(e) => handleSmoothScroll(e, "contacto")}
                 className="text-xs font-semibold uppercase tracking-[0.18em] text-navy underline decoration-gold underline-offset-4 hover:text-gold-muted transition-colors"
               >
                 Avísanos tu visita →
               </a>
             </div>
           </div>
+          </Reveal>
 
           {/* Derecha: Contenedor Estilizado para Mapa Interactivo + Botón "Cómo llegar" */}
-          <div className="lg:col-span-6 flex flex-col rounded-2xl border border-stone-line bg-white p-4 sm:p-5 shadow-card">
+          <Reveal delay={180} className="lg:col-span-6 flex">
+          <div className="w-full flex flex-col rounded-2xl border border-stone-line bg-white p-4 sm:p-5 shadow-card transition-shadow duration-300 hover:shadow-editorial">
             <div className="relative flex-1 min-h-[380px] sm:min-h-[450px] w-full rounded-xl overflow-hidden border border-stone-line bg-ivory-warm">
               {/* Google Maps Embed Interactivo con Dirección Exacta */}
               <iframe
@@ -192,13 +200,14 @@ export function VisitLocation() {
                 href={googleMapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-navy px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:bg-navy-deep hover:shadow-md shrink-0"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-navy px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:bg-navy-deep hover:shadow-md active:scale-[0.98] shrink-0"
               >
                 <Navigation className="w-3.5 h-3.5 text-gold" />
                 <span>Cómo llegar · Google Maps</span>
               </a>
             </div>
           </div>
+          </Reveal>
         </div>
       </div>
     </section>

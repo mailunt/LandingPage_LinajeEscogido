@@ -11,6 +11,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Logo } from "./Logo";
+import { handleSmoothScroll } from "@/lib/smoothScroll";
+import { Reveal } from "./Reveal";
 
 const CONTACT_REASONS = [
   "Planificar visita",
@@ -73,7 +75,7 @@ export function ContactFooter() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Columna Izquierda: Comunidad Digital y Redes Oficiales (5 columnas) */}
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.24em] text-gold mb-3">
               05 · Contacto y Comunidad Digital
             </span>
@@ -165,10 +167,10 @@ export function ContactFooter() {
                 <ArrowUpRight className="w-4 h-4 text-gold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* Columna Derecha: Formulario Limpio y Funcional (7 columnas) */}
-          <div className="lg:col-span-7">
+          <Reveal delay={140} className="lg:col-span-7">
             <div className="rounded-2xl border border-ivory/15 bg-ivory text-navy p-7 sm:p-10 shadow-editorial">
               {submitted ? (
                 <div className="py-10 text-center flex flex-col items-center">
@@ -261,21 +263,27 @@ export function ContactFooter() {
 
                   {/* Motivo de contacto */}
                   <div>
-                    <label
-                      htmlFor="contact-reason"
+                    <span
+                      id="contact-reason-label"
                       className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-navy mb-2"
                     >
                       Motivo de contacto *
-                    </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    </span>
+                    <div
+                      role="radiogroup"
+                      aria-labelledby="contact-reason-label"
+                      className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                    >
                       {CONTACT_REASONS.map((option) => {
                         const active = reason === option;
                         return (
                           <button
                             key={option}
                             type="button"
+                            role="radio"
+                            aria-checked={active}
                             onClick={() => setReason(option)}
-                            className={`text-left rounded-xl border px-4 py-3 text-xs font-semibold tracking-wide transition-all ${
+                            className={`text-left rounded-xl border px-4 py-3 text-xs font-semibold tracking-wide transition-all active:scale-[0.98] ${
                               active
                                 ? "border-navy bg-navy text-ivory shadow-sm"
                                 : "border-stone-line bg-ivory/50 text-navy/80 hover:border-gold"
@@ -315,7 +323,7 @@ export function ContactFooter() {
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-navy px-7 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-ivory transition-all duration-300 hover:bg-navy-deep hover:shadow-lg"
+                    className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-navy px-7 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-ivory transition-all duration-300 hover:bg-navy-deep hover:shadow-lg active:scale-[0.98]"
                   >
                     <span>Enviar mensaje</span>
                     <Send className="w-3.5 h-3.5 text-gold" />
@@ -323,7 +331,7 @@ export function ContactFooter() {
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -333,24 +341,48 @@ export function ContactFooter() {
       {/* Pie de Página Institucional Sobrio (#111344 / #0F123B) */}
       <div className="bg-navy-deep py-10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <a href="#inicio" className="group">
+          <a
+            href="#inicio"
+            onClick={(e) => handleSmoothScroll(e, "inicio")}
+            className="group"
+          >
             <Logo size="md" variant="onDark" showText />
           </a>
 
           <div className="flex flex-wrap gap-x-7 gap-y-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ivory/75">
-            <a href="#inicio" className="hover:text-gold transition-colors">
+            <a
+              href="#inicio"
+              onClick={(e) => handleSmoothScroll(e, "inicio")}
+              className="hover:text-gold transition-colors"
+            >
               Inicio
             </a>
-            <a href="#quienes-somos" className="hover:text-gold transition-colors">
+            <a
+              href="#quienes-somos"
+              onClick={(e) => handleSmoothScroll(e, "quienes-somos")}
+              className="hover:text-gold transition-colors"
+            >
               Quiénes Somos
             </a>
-            <a href="#cursos" className="hover:text-gold transition-colors">
+            <a
+              href="#cursos"
+              onClick={(e) => handleSmoothScroll(e, "cursos")}
+              className="hover:text-gold transition-colors"
+            >
               Cursos
             </a>
-            <a href="#datos-curiosos" className="hover:text-gold transition-colors">
+            <a
+              href="#datos-curiosos"
+              onClick={(e) => handleSmoothScroll(e, "datos-curiosos")}
+              className="hover:text-gold transition-colors"
+            >
               Datos Curiosos
             </a>
-            <a href="#visita" className="hover:text-gold transition-colors">
+            <a
+              href="#visita"
+              onClick={(e) => handleSmoothScroll(e, "visita")}
+              className="hover:text-gold transition-colors"
+            >
               Visítanos
             </a>
           </div>
